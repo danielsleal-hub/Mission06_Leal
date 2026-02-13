@@ -1,0 +1,15 @@
+﻿@model Mission06_Leal.Models.Movie
+
+@{
+    ViewData["Title"] = "Movie Added";
+}
+
+<div class="text-center">
+    <h2>Movie Added ✅</h2>
+
+    <p>
+        <strong>@Model.Title</strong> was added to the collection.
+    </p>
+
+    <a class="btn btn-primary" asp-controller="Movies" asp-action="Add">Add Another Movie</a>
+</div>
