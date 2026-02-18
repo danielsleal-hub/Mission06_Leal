@@ -1,37 +1,45 @@
-﻿@model Mission06_Leal.Models.Movie
+﻿@model Mission06_Leal.Models.Scaffolded.Movie
 
 @{
-    ViewData["Title"] = "Add a Movie";
+    ViewData["Title"] = "Add Movie";
 }
 
-<h2>Add a Movie</h2>
+<h2 class="mb-3">Add Movie</h2>
 
 <form asp-action="Add" method="post">
+    @Html.AntiForgeryToken()
 
+    <!-- Required: Category (Genre) -->
     <div class="mb-3">
-        <label asp-for="Category" class="form-label"></label>
-        <input asp-for="Category" class="form-control" />
-        <span asp-validation-for="Category" class="text-danger"></span>
+        <label asp-for="CategoryId" class="form-label">Genre</label>
+        <select asp-for="CategoryId" class="form-select" asp-items="ViewBag.Categories">
+            <option value="">-- Select a genre --</option>
+        </select>
+        <span asp-validation-for="CategoryId" class="text-danger"></span>
     </div>
 
+    <!-- Required: Title -->
     <div class="mb-3">
         <label asp-for="Title" class="form-label"></label>
         <input asp-for="Title" class="form-control" />
         <span asp-validation-for="Title" class="text-danger"></span>
     </div>
 
+    <!-- Required + must be >= 1888 -->
     <div class="mb-3">
         <label asp-for="Year" class="form-label"></label>
         <input asp-for="Year" class="form-control" />
         <span asp-validation-for="Year" class="text-danger"></span>
     </div>
 
+    <!-- Required (Mission 6 rule) -->
     <div class="mb-3">
         <label asp-for="Director" class="form-label"></label>
         <input asp-for="Director" class="form-control" />
         <span asp-validation-for="Director" class="text-danger"></span>
     </div>
 
+    <!-- Required: Rating dropdown (G, PG, PG-13, R) -->
     <div class="mb-3">
         <label asp-for="Rating" class="form-label"></label>
         <select asp-for="Rating" class="form-select">
@@ -44,20 +52,34 @@
         <span asp-validation-for="Rating" class="text-danger"></span>
     </div>
 
+    <!-- Required: Edited (0/1) -->
     <div class="mb-3">
-        <label asp-for="Edited" class="form-label"></label>
+        <label class="form-label">Edited</label>
         <select asp-for="Edited" class="form-select">
-            <option value="false">No</option>
-            <option value="true">Yes</option>
+            <option value="0">No</option>
+            <option value="1">Yes</option>
         </select>
+        <span asp-validation-for="Edited" class="text-danger"></span>
     </div>
 
+    <!-- Required: CopiedToPlex (0/1) -->
+    <div class="mb-3">
+        <label class="form-label">Copied To Plex</label>
+        <select asp-for="CopiedToPlex" class="form-select">
+            <option value="0">No</option>
+            <option value="1">Yes</option>
+        </select>
+        <span asp-validation-for="CopiedToPlex" class="text-danger"></span>
+    </div>
+
+    <!-- Optional -->
     <div class="mb-3">
         <label asp-for="LentTo" class="form-label"></label>
         <input asp-for="LentTo" class="form-control" />
         <span asp-validation-for="LentTo" class="text-danger"></span>
     </div>
 
+    <!-- Optional (limit 25 chars) -->
     <div class="mb-3">
         <label asp-for="Notes" class="form-label"></label>
         <input asp-for="Notes" class="form-control" maxlength="25" />
@@ -66,6 +88,7 @@
     </div>
 
     <button type="submit" class="btn btn-primary">Add Movie</button>
+    <a asp-action="List" class="btn btn-secondary ms-2">Cancel</a>
 </form>
 
 @section Scripts {

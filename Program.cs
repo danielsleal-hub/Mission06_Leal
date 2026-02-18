@@ -7,7 +7,7 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllersWithViews();
 
 // Register DbContext with SQLite
-builder.Services.AddDbContext<MovieDbContext>(options =>
+builder.Services.AddDbContext<Mission06_Leal.Models.Scaffolded.MovieDbContext2>(options =>
     options.UseSqlite(builder.Configuration.GetConnectionString("MovieConnection")));
 
 var app = builder.Build();

@@ -1,0 +1,31 @@
+﻿@model Mission06_Leal.Models.Scaffolded.Movie
+
+@{
+    ViewData["Title"] = "Delete Movie";
+}
+
+<h2 class="mb-3">Delete Movie</h2>
+
+<!-- Friendly warning so the user doesn’t accidentally delete something -->
+<div class="alert alert-warning">
+    Are you sure you want to delete <strong>@Model.Title</strong> (@Model.Year)?
+</div>
+
+<!-- Show a few details so the user knows what they’re deleting -->
+<ul class="list-group mb-3">
+    <li class="list-group-item"><strong>Director:</strong> @Model.Director</li>
+    <li class="list-group-item"><strong>Rating:</strong> @Model.Rating</li>
+    <li class="list-group-item"><strong>Edited:</strong> @(Model.Edited == 1 ? "Yes" : "No")</li>
+    <li class="list-group-item"><strong>Copied To Plex:</strong> @(Model.CopiedToPlex == 1 ? "Yes" : "No")</li>
+</ul>
+
+<!-- This form calls DeleteConfirmed in the controller -->
+<form asp-action="DeleteConfirmed" method="post">
+    @Html.AntiForgeryToken()
+
+    <!-- Pass the movie ID so the controller knows what to delete -->
+    <input type="hidden" name="movieId" value="@Model.MovieId" />
+
+    <button type="submit" class="btn btn-danger">Yes, Delete</button>
+    <a asp-action="List" class="btn btn-secondary">Cancel</a>
+</form>
